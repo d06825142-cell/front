@@ -1,0 +1,956 @@
+@import '../sass/colors.scss';
+
+.profile-section {
+    padding: 120px 0 80px;
+    // background: linear-gradient(135deg, #1e3a8a 0%, #334155 100%);
+    min-height: 100vh;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .profile-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+        padding: 60px;
+        border-radius: 30px;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.1);
+        max-width: 750px;
+        margin: 0 auto;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        position: relative;
+        overflow: hidden;
+        animation: slideUp 0.6s ease-out;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+
+            .company-logo {
+                margin-bottom: 25px;
+
+                img {
+                    height: 85px;
+                    width: auto;
+                    object-fit: contain;
+                    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+                    transition: transform 0.3s ease;
+
+                    &:hover {
+                        transform: scale(1.08);
+                    }
+                }
+            }
+
+            .profile-image {
+                width: 160px;
+                height: 160px;
+                border-radius: 50%;
+                border: 6px solid;
+                border-image: linear-gradient(135deg, #1e3a8a, #2563eb) 1;
+                margin: 0 auto 30px;
+                overflow: hidden;
+                background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+                box-shadow: 0 20px 50px rgba(30, 58, 138, 0.3);
+                transition: all 0.3s ease;
+                position: relative;
+
+                &:hover {
+                    transform: scale(1.08);
+                    box-shadow: 0 25px 60px rgba(30, 58, 138, 0.4);
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: filter 0.3s ease;
+                }
+
+                .placeholder {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 100%;
+                    color: #999;
+                    font-size: 16px;
+                    font-weight: 500;
+                }
+            }
+
+            h3 {
+                font-size: 32px;
+                font-weight: 800;
+                background: linear-gradient(135deg, #1e3a8a, #2563eb);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 10px;
+                text-transform: capitalize;
+                letter-spacing: 0.5px;
+            }
+
+            p {
+                color: #888;
+                font-size: 18px;
+                font-weight: 500;
+                margin: 0;
+            }
+        }
+
+        .profile-body {
+            .info-display {
+                animation: fadeIn 0.5s ease-in;
+
+                .info-row {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px;
+                    margin-bottom: 15px;
+                    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+                    border-radius: 15px;
+                    border-left: 4px solid #667eea;
+                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+                        box-shadow: 0 5px 20px rgba(30, 58, 138, 0.1);
+                        transform: translateX(5px);
+                    }
+
+                    label {
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        font-size: 16px;
+                        min-width: 100px;
+                    }
+
+                    span {
+                        color: #333;
+                        font-size: 16px;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .edit-form {
+                animation: fadeIn 0.5s ease-in;
+
+                .form-group {
+                    margin-bottom: 25px;
+
+                    label {
+                        display: block;
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        margin-bottom: 12px;
+                        font-size: 15px;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                    }
+
+                    input {
+                        width: 100%;
+                        padding: 15px 20px;
+                        border: 2px solid #e9ecef;
+                        border-radius: 12px;
+                        font-size: 16px;
+                        font-family: inherit;
+                        transition: all 0.3s ease;
+                        background: #ffffff;
+
+                        &:focus {
+                            outline: none;
+                            border-color: #2563eb;
+                            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+                            background: #fafbff;
+                        }
+
+                        &:hover {
+                            border-color: #2563eb;
+                        }
+                    }
+                }
+            }
+
+            .form-actions {
+                display: flex;
+                gap: 15px;
+                margin-top: 35px;
+                flex-wrap: wrap;
+
+                button {
+                    flex: 1;
+                    min-width: 140px;
+                    padding: 15px 25px;
+                    border: none;
+                    border-radius: 12px;
+                    font-size: 16px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    position: relative;
+                    overflow: hidden;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(255, 255, 255, 0.2);
+                        transition: left 0.3s ease;
+                    }
+
+                    &:hover::before {
+                        left: 100%;
+                    }
+
+                    &.btn-edit {
+                        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+                        color: white;
+                        box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.4);
+                            transform: translateY(-3px);
+                        }
+
+                        &:active {
+                            transform: translateY(-1px);
+                        }
+                    }
+
+                    &.btn-wallet {
+                        background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+                        color: white;
+                        box-shadow: 0 10px 25px rgba(8, 145, 178, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 15px 35px rgba(8, 145, 178, 0.4);
+                            transform: translateY(-3px);
+                        }
+
+                        &:active {
+                            transform: translateY(-1px);
+                        }
+                    }
+
+                    &.btn-logout {
+                        background: linear-gradient(135deg, #7c2d12 0%, #dc2626 100%);
+                        color: white;
+                        box-shadow: 0 10px 25px rgba(124, 45, 18, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 15px 35px rgba(124, 45, 18, 0.4);
+                            transform: translateY(-3px);
+                        }
+
+                        &:active {
+                            transform: translateY(-1px);
+                        }
+                    }
+
+                    &.btn-save {
+                        background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+                        color: white;
+                        box-shadow: 0 10px 25px rgba(6, 95, 70, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 15px 35px rgba(6, 95, 70, 0.4);
+                            transform: translateY(-3px);
+                        }
+
+                        &:active {
+                            transform: translateY(-1px);
+                        }
+                    }
+
+                    &.btn-cancel {
+                        background: linear-gradient(135deg, #854d0e 0%, #f97316 100%);
+                        color: white;
+                        box-shadow: 0 10px 25px rgba(133, 77, 14, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 15px 35px rgba(133, 77, 14, 0.4);
+                            transform: translateY(-3px);
+                        }
+
+                        &:active {
+                            transform: translateY(-1px);
+                        }
+                    }
+
+                    &.add-btn {
+                        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+                        color: white;
+                        padding: 12px 25px;
+                        box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+
+                        &:hover {
+                            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.4);
+                            transform: translateY(-2px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Wallet Modal Styles
+.wallet-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-in;
+
+    .wallet-modal {
+        background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 25px;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        animation: slideUp 0.4s ease-out;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+
+        .wallet-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 23px 23px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+
+            h3 {
+                margin: 0;
+                font-size: 24px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+            }
+
+            .close-btn {
+                background: rgba(255, 255, 255, 0.2);
+                border: none;
+                color: white;
+                font-size: 30px;
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.3);
+                    transform: scale(1.1) rotate(90deg);
+                }
+            }
+        }
+
+        .wallet-body {
+            padding: 40px;
+
+            .balance-section {
+                margin-bottom: 40px;
+
+                .balance-card {
+                    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+                    padding: 35px;
+                    border-radius: 20px;
+                    color: white;
+                    text-align: center;
+                    box-shadow: 0 15px 40px rgba(30, 58, 138, 0.3);
+                    animation: pulse 2s infinite;
+
+                    h4 {
+                        margin: 0 0 15px;
+                        font-size: 16px;
+                        font-weight: 600;
+                        opacity: 0.9;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                    }
+
+                    .balance-amount {
+                        font-size: 48px;
+                        font-weight: 800;
+                        margin: 0;
+                        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                    }
+                }
+            }
+
+            .add-funds-section {
+                h4 {
+                    color: #1e3a8a;
+                    font-size: 18px;
+                    font-weight: 700;
+                    margin-bottom: 20px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .payment-summary {
+                    background: #f8f9fa;
+                    padding: 20px;
+                    border-radius: 10px;
+                    margin-bottom: 20px;
+                    border-left: 4px solid #2563eb;
+
+                    p {
+                        margin: 5px 0;
+                        font-size: 14px;
+                        color: #333;
+
+                        strong {
+                            font-size: 16px;
+                            color: #1e3a8a;
+                        }
+                    }
+                }
+
+                .payment-form {
+                    .card-fields-grid {
+                        margin-bottom: 20px;
+
+                        .card-field-group {
+                            margin-bottom: 20px;
+
+                            label {
+                                display: block;
+                                font-weight: 600;
+                                color: #1e3a8a;
+                                margin-bottom: 8px;
+                                font-size: 14px;
+                                text-transform: uppercase;
+                                letter-spacing: 0.5px;
+                            }
+
+                            .card-element-container {
+                                background: white;
+                                border: 2px solid #e9ecef;
+                                border-radius: 12px;
+                                padding: 16px 20px;
+                                transition: all 0.3s ease;
+                                position: relative;
+
+                                &:focus-within {
+                                    border-color: #2563eb;
+                                    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+                                    transform: translateY(-2px);
+                                }
+
+                                &:hover {
+                                    border-color: #cbd5e1;
+                                }
+                            }
+                        }
+
+                        .card-field-row {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 15px;
+
+                            .card-field-group {
+                                margin-bottom: 0;
+                            }
+                        }
+                    }
+
+                    .error-message {
+                        color: #dc3545;
+                        font-size: 14px;
+                        margin-bottom: 15px;
+                        text-align: center;
+                        background: #f8d7da;
+                        padding: 10px;
+                        border-radius: 8px;
+                        border: 1px solid #f5c6cb;
+                    }
+
+                    .success-message {
+                        color: #155724;
+                        font-size: 14px;
+                        margin-bottom: 15px;
+                        text-align: center;
+                        background: #d4edda;
+                        padding: 12px;
+                        border-radius: 8px;
+                        border: 1px solid #c3e6cb;
+                        font-weight: 600;
+                        animation: fadeIn 0.5s ease-in;
+                    }
+
+                    .btn-add-funds {
+                        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+                        color: white;
+                        border: none;
+                        padding: 18px 30px;
+                        border-radius: 12px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        font-size: 16px;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+                        width: 100%;
+                        position: relative;
+                        overflow: hidden;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: -100%;
+                            width: 100%;
+                            height: 100%;
+                            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                            transition: left 0.5s;
+                        }
+
+                        &:hover:not(:disabled) {
+                            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.4);
+                            transform: translateY(-3px);
+
+                            &::before {
+                                left: 100%;
+                            }
+                        }
+
+                        &:active:not(:disabled) {
+                            transform: translateY(-1px);
+                        }
+
+                        &:disabled {
+                            opacity: 0.6;
+                            cursor: not-allowed;
+                            transform: none;
+
+                            &::before {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Animations
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 15px 40px rgba(30, 58, 138, 0.3);
+    }
+    50% {
+        box-shadow: 0 20px 50px rgba(30, 58, 138, 0.4);
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .profile-section {
+        padding: 80px 0 40px;
+
+        .profile-card {
+            padding: 30px;
+            border-radius: 20px;
+
+            .profile-header {
+                margin-bottom: 30px;
+
+                .profile-image {
+                    width: 120px;
+                    height: 120px;
+                }
+
+                h3 {
+                    font-size: 24px;
+                }
+
+                p {
+                    font-size: 16px;
+                }
+            }
+
+            .profile-body {
+                .form-actions {
+                    flex-direction: column;
+
+                    button {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    .wallet-modal-overlay {
+        .wallet-modal {
+            width: 95%;
+            border-radius: 20px;
+
+            .wallet-body {
+                padding: 25px;
+
+                .balance-card {
+                    .balance-amount {
+                        font-size: 36px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-section {
+        padding: 60px 0 20px;
+
+        .profile-card {
+            padding: 20px;
+
+            .profile-header {
+                .company-logo {
+                    img {
+                        height: 60px;
+                    }
+                }
+
+                .profile-image {
+                    width: 100px;
+                    height: 100px;
+                }
+
+                h3 {
+                    font-size: 20px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
+
+            .profile-body {
+                .info-row {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 10px;
+                }
+
+                .form-actions {
+                    gap: 10px;
+
+                    button {
+                        padding: 12px 15px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Career Application Styles
+.career-application-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #e1e5e9;
+    position: relative;
+
+    &::before {
+        background: linear-gradient(90deg, #059669 0%, #10b981 50%, #34d399 100%);
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+
+        h3 {
+            margin: 0;
+            color: #1f2937;
+            font-size: 24px;
+            font-weight: 700;
+
+            i {
+                margin-right: 10px;
+                color: #059669;
+            }
+        }
+
+        .application-status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .application-profile-image {
+        text-align: center;
+        margin-bottom: 30px;
+
+        .profile-image-display {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e1e5e9;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+    }
+
+    .application-details {
+        .detail-section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #059669;
+
+            h4 {
+                margin: 0 0 20px 0;
+                color: #1f2937;
+                font-size: 18px;
+                font-weight: 600;
+
+                i {
+                    margin-right: 8px;
+                    color: #059669;
+                }
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+
+                .info-item {
+                    &.full-width {
+                        grid-column: 1 / -1;
+                    }
+
+                    label {
+                        display: block;
+                        font-weight: 600;
+                        color: #6b7280;
+                        font-size: 12px;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 4px;
+                    }
+
+                    span {
+                        display: block;
+                        color: #1f2937;
+                        font-size: 14px;
+                        font-weight: 500;
+
+                        &.position-badge {
+                            background: linear-gradient(135deg, #059669, #10b981);
+                            color: white;
+                            padding: 6px 12px;
+                            border-radius: 20px;
+                            font-size: 13px;
+                            font-weight: 600;
+                            display: inline-block;
+                            margin-top: 2px;
+                        }
+                    }
+                }
+            }
+
+            .documents-grid {
+                display: grid;
+                gap: 15px;
+
+                .document-item {
+                    display: flex;
+                    align-items: center;
+                    padding: 15px;
+                    background: white;
+                    border-radius: 8px;
+                    border: 1px solid #e1e5e9;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                        border-color: #059669;
+                    }
+
+                    i {
+                        font-size: 24px;
+                        color: #059669;
+                        margin-right: 15px;
+                    }
+
+                    .document-info {
+                        flex: 1;
+
+                        .document-name {
+                            display: block;
+                            font-weight: 600;
+                            color: #1f2937;
+                            margin-bottom: 2px;
+                        }
+
+                        .document-size {
+                            display: block;
+                            font-size: 12px;
+                            color: #6b7280;
+                        }
+                    }
+
+                    .document-link {
+                        color: #059669;
+                        text-decoration: none;
+                        font-weight: 600;
+                        padding: 8px 12px;
+                        border-radius: 6px;
+                        transition: all 0.3s ease;
+
+                        &:hover {
+                            background: #ecfdf5;
+                            color: #047857;
+                        }
+
+                        i {
+                            margin-right: 5px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .application-status-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #e1e5e9;
+
+            .status-info {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+
+                .status-item {
+                    label {
+                        display: block;
+                        font-weight: 600;
+                        color: #6b7280;
+                        font-size: 12px;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 4px;
+                    }
+
+                    span {
+                        display: block;
+                        color: #1f2937;
+                        font-size: 14px;
+                        font-weight: 500;
+
+                        &.status-badge {
+                            padding: 4px 8px;
+                            border-radius: 12px;
+                            font-size: 11px;
+                            font-weight: 600;
+                            text-transform: uppercase;
+                            letter-spacing: 0.5px;
+
+                            &.pending {
+                                background: #fef3c7;
+                                color: #d97706;
+                            }
+
+                            &.reviewed {
+                                background: #dbeafe;
+                                color: #2563eb;
+                            }
+
+                            &.interviewed {
+                                background: #f3e8ff;
+                                color: #7c3aed;
+                            }
+
+                            &.accepted {
+                                background: #dcfce7;
+                                color: #166534;
+                            }
+
+                            &.rejected {
+                                background: #fee2e2;
+                                color: #dc2626;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
