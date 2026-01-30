@@ -1,0 +1,35 @@
+@import '../../sass/colors.scss';
+
+.single-testimoni {
+    width: 100%;
+    padding: 50px 10px 0;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    text-align: center;
+    background: $color-white;
+    border-radius: 32px;
+    padding: 70px 30px 30px;
+// height: 400px;
+
+// @media (max-width: 900px) {
+//     height: 200px;
+// }
+
+// @media (max-width: 800px) {
+//     height: 150px;
+// }
+
+// @media (max-width: 700px) {
+//     height: 100px;
+// }
+
+// @media (max-width: 600px) {
+//     height: auto; // Let it grow naturally on very small screens
+// }
+    
+
+
+    
+}

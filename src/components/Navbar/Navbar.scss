@@ -1,0 +1,151 @@
+@import './../../sass/fonts.scss';
+@import './../../sass/colors.scss';
+
+.main-nav {
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    background: $color-white;
+
+    .navbar {
+        padding: 0;
+        
+        .navbar-brand {
+            img {
+                max-width: 150px;
+            }
+        }
+        .navbar-nav {
+            .nav-item {
+                .nav-link {
+                    color: $color-black;
+                    font-size: 15px;
+                    font-weight: 600;
+                    padding: 0;
+                    margin: 10px 30px;
+
+                    &:hover {
+                        color: $color-blue;
+                    }
+                }
+            }
+        }
+    }
+
+    .theme-btn {
+        button {
+            background: linear-gradient(135deg, $color-blue, #0056b3);
+            color: $color-white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba($color-blue, 0.3);
+
+            &:hover {
+                background: linear-gradient(135deg, darken($color-blue, 10%), #004085);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba($color-blue, 0.4);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                transition: left 0.5s;
+            }
+
+            &:hover::before {
+                left: 100%;
+            }
+        }
+    }
+}
+
+// Mobile Responsive
+@media (max-width: 575px) {
+    .main-nav {
+        padding: 10px 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
+        .navbar {
+            .navbar-nav {
+                .nav-item {
+                    .nav-link {
+                        margin: 10px 0px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .main-nav {
+        padding: 10px 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
+        .navbar {
+            .navbar-nav {
+                .nav-item {
+                    .nav-link {
+                        margin: 10px 0px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Medium Devices Responsive
+@media (min-width: 768px) and (max-width: 991px) {
+    .main-nav {
+        padding: 15px 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
+        .navbar {
+            .navbar-nav {
+                .nav-item {
+                    .nav-link {
+                        margin: 10px 0px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .main-nav {
+        padding: 20px 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
+        .navbar {
+            .navbar-nav {
+                .nav-item {
+                    .nav-link {
+                        margin: 10px 15px;
+                    }
+                }
+            }
+        }
+    }
+}

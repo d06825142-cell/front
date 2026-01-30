@@ -1,0 +1,20 @@
+.testimoni-slider {
+    .slick-arrow {
+        display: none !important;
+    }
+}
+.slick-prev,
+.slick-next {
+  width: 40px;
+  height: 40px;
+  z-index: 1;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slick-prev:before,
+.slick-next:before {
+  color: #000;
+  font-size: 20px;
+}
